@@ -1,0 +1,71 @@
+/* Wireframe Studio Toolbar (Viewport Preview Switcher) */
+.wireframe-bar {
+  background: var(--surface-container-low);
+  border-bottom: 1px solid var(--outline-variant);
+  padding: var(--space-sm) var(--space-lg);
+}
+.wireframe-bar-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-md);
+}
+.wireframe-meta {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  font-size: var(--label-size);
+  color: var(--on-surface-variant);
+  font-weight: 500;
+}
+.wireframe-badge {
+  background: var(--primary-container);
+  color: var(--on-primary-container);
+  padding: var(--space-xs) var(--space-sm);
+  border-radius: var(--rounded);
+  font-weight: 500;
+  font-size: var(--label-size);
+}
+.viewport-controls {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  flex-wrap: wrap;
+}
+.segmented {
+  display: inline-flex;
+  background: var(--surface-container);
+  padding: var(--space-xs);
+  border-radius: var(--rounded);
+  gap: var(--space-xs);
+}
+.seg-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+  border: 0;
+  background: transparent;
+  color: var(--on-surface-variant);
+  font-size: var(--label-size);
+  font-weight: 500;
+  padding: var(--space-sm) var(--space-md);
+  min-height: 36px;
+  border-radius: var(--rounded);
+  cursor: pointer;
+  transition: background-color var(--dur-short) var(--ease-in-out), color var(--dur-short) var(--ease-in-out);
+}
+.seg-btn[aria-pressed="true"] {
+  background: var(--background);
+  color: var(--on-surface);
+  box-shadow: var(--tile-shadow-hover);
+}
+.seg-btn:hover:not([aria-pressed="true"]) {
+  color: var(--on-surface);
+}
+
+@media (max-width: 640px) {
+  .wireframe-bar { padding: var(--space-sm) var(--space-md); }
+}

@@ -1,98 +1,47 @@
-# Marque Brands — React Website
+# Marque Brands — React Website (Component-wise, Vanilla CSS)
 
-A single-page React website for Marque Brands — A Digital Transformation Fleet.
+React (Vite) version of "Marque Brands Business_Directory_and_Opportunities.html".
+Every section is its own component with its own plain .css file. There are no inline styles and no CSS framework.
 
----
+## Run locally
+1. Install Node.js (version 18 or newer).
+2. Open this folder in a terminal and run:
+   npm install
+   npm run dev
+3. Open the link shown in the terminal (usually http://localhost:5173).
 
-## 📁 Project Structure
+## Build for hosting
+   npm run build
+The ready-to-host website will be in the "dist" folder.
 
-```
-marque-brands/
-├── public/
-│   └── index.html
-├── src/
-│   ├── index.js              ← Entry point
-│   ├── App.js                ← Root component (imports all sections)
-│   ├── components/
-│   │   ├── Navbar.js
-│   │   ├── Hero.js
-│   │   ├── Ticker.js
-│   │   ├── About.js
-│   │   ├── Services.js
-│   │   ├── TrackRecord.js
-│   │   ├── Technologies.js
-│   │   ├── Clients.js
-│   │   ├── RevenueModel.js
-│   │   ├── Contact.js
-│   │   └── Footer.js
-│   └── styles/
-│       ├── global.css        ← Shared variables, animations, base styles
-│       ├── Navbar.css
-│       ├── Hero.css
-│       ├── Ticker.css
-│       ├── About.css
-│       ├── Services.css
-│       ├── TrackRecord.css
-│       ├── Technologies.css
-│       ├── Clients.css
-│       ├── RevenueModel.css
-│       ├── Contact.css
-│       └── Footer.css
-└── package.json
-```
-
----
-
-## 🚀 Run Locally
-
-```bash
-npm install
-npm start
-```
-Opens at http://localhost:3000
-
----
-
-## 🏗️ Build for Production
-
-```bash
-npm run build
-```
-Creates a `build/` folder — ready to deploy.
-
----
-
-## ☁️ Deploy — Netlify (FREE, Recommended)
-
-**Option A — Drag & Drop:**
-1. Run `npm run build`
-2. Go to https://app.netlify.com
-3. Drag the `build/` folder onto the dashboard
-4. Done! Live in 30 seconds.
-
-**Option B — GitHub + Netlify:**
-1. Push this repo to GitHub
-2. Connect repo on Netlify
-3. Build command: `npm run build`
-4. Publish directory: `build`
-5. Deploy!
-
----
-
-## ☁️ Deploy — Vercel
-
-```bash
-npm install -g vercel
-vercel
-```
-Follow the prompts. Done!
-
----
-
-## ✏️ Edit Content
-
-Each section has its own file:
-- Change services → `src/components/Services.js`
-- Change client brands → `src/components/Clients.js`
-- Change contact info → `src/components/Contact.js`
-- Change colors → `src/styles/global.css` (`:root` variables)
+## Folder structure
+src/
+  main.jsx                 entry point (loads global.css)
+  App.jsx                  page layout + shared state
+  data.js                  25 services, sectors, policy texts
+  utils/helpers.js         ROI profiles, storage, scroll, brief helpers
+  styles/global.css        design tokens, reset, buttons, fields, chips, tiles
+  components/
+    WireframeBar.jsx/.css      Desktop / Mobile view switch
+    Stage.css                  device frame + platform shell layout
+    DeviceStatusBar.jsx        mobile status bar
+    BrandMark.jsx              logo
+    Header.jsx/.css            navbar + hamburger drawer
+    Hero.jsx/.css              hero + KPI tiles
+    SectionHeading.jsx         reusable section heading
+    Ecosystem.jsx/.css         filters, search, brief bar, services grid
+    ServiceCard.jsx/.css       single service card
+    RoiModeler.jsx/.css        ROI controls + results
+    RoiChart.jsx               Chart.js line chart
+    Sectors.jsx/.css           sector selector + detail
+    Testimonials.jsx           partner quotes
+    Enquiry.jsx/.css           advisory section
+    EnquiryForm.jsx            advisory form
+    FabDock.jsx/.css           mobile quick-action dock
+    Footer.jsx/.css            footer
+    MobileInspector.jsx/.css   mobile UI spec panel
+    Modal.jsx/.css             reusable modal shell
+    ServiceModal.jsx           service blueprint popup
+    EnquiryModal.jsx           enquiry popup
+    PolicyModal.jsx            policy popup
+    Toast.jsx/.css             notification toast

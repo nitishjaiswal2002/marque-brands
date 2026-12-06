@@ -1,0 +1,60 @@
+/* Mobile UX Inspector Card (visible only in Mobile UI Preview mode on wide screens) */
+.mobile-inspector {
+  display: none;
+  background: var(--background);
+  border-radius: var(--rounded-lg);
+  padding: var(--space-xl);
+}
+.wireframe-stage.is-mobile-stage .mobile-inspector {
+  display: block;
+}
+.inspector-list {
+  list-style: none;
+  padding: 0;
+  margin: var(--space-md) 0 var(--space-lg);
+  display: grid;
+  gap: var(--space-sm);
+}
+.inspector-item {
+  background: var(--surface-container-low);
+  border-radius: var(--rounded-md);
+  padding: var(--space-md);
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-sm);
+}
+.inspector-item-icon {
+  color: var(--primary);
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+@media (max-width: 640px) {
+  .wireframe-stage.is-mobile-stage .mobile-inspector { display: none; }
+}
+
+.inspector-title {
+  font-family: var(--font-headline);
+  font-size: 1.5rem;
+  font-weight: 700;
+  letter-spacing: var(--section-tracking);
+  margin: 0 0 var(--space-sm);
+}
+.inspector-text {
+  margin: 0;
+  color: var(--on-surface-variant);
+  font-size: 0.9375rem;
+}
+.inspector-item-title {
+  display: block;
+  font-size: 0.9375rem;
+}
+.inspector-item-text {
+  font-size: var(--label-size);
+  color: var(--on-surface-variant);
+}
+.inspector-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+}

@@ -1,0 +1,39 @@
+/* Mobile Quick-Action Floating Dock & FAB Stack */
+.mobile-fab-dock {
+  display: none;
+  position: sticky;
+  bottom: var(--space-md);
+  z-index: 20;
+  margin: 0 var(--space-md) var(--space-md);
+  background: var(--tertiary);
+  color: var(--background);
+  border-radius: var(--rounded);
+  padding: var(--space-xs);
+  box-shadow: var(--modal-shadow);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-xs);
+}
+.fab-btn {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  border: 0;
+  background: transparent;
+  color: var(--background);
+  font-size: var(--label-size);
+  font-weight: 500;
+  min-height: 44px;
+  padding: var(--space-xs) var(--space-sm);
+  border-radius: var(--rounded);
+  cursor: pointer;
+}
+.fab-btn.is-accent {
+  background: var(--primary);
+  color: var(--on-primary);
+}
+
+@container platform (max-width: 780px) {
+  .mobile-fab-dock { display: grid; }
+}

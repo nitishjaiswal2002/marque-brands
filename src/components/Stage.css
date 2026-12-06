@@ -1,0 +1,69 @@
+/* Stage layout supporting Desktop & Mobile Preview Frame */
+.wireframe-stage {
+  width: 100%;
+  transition: background-color var(--dur-short) var(--ease-out), padding var(--dur-short) var(--ease-out);
+}
+.wireframe-stage.is-mobile-stage {
+  background: var(--surface-container-low);
+  padding: var(--space-xl) var(--space-md);
+}
+.mobile-stage-grid {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+.wireframe-stage.is-mobile-stage .mobile-stage-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 390px) minmax(0, 1fr);
+  gap: var(--space-xl);
+  align-items: start;
+  justify-content: center;
+}
+
+/* Platform Shell & Container Query Boundary */
+.platform-shell {
+  container-type: inline-size;
+  container-name: platform;
+  background: var(--background);
+  width: 100%;
+  min-width: 0;
+}
+.wireframe-stage.is-mobile-stage .platform-shell {
+  width: 390px;
+  max-width: 100%;
+  margin: 0 auto;
+  border-radius: var(--rounded-device);
+  box-shadow: var(--device-shadow);
+  border: 8px solid var(--on-surface);
+  overflow-x: clip;
+  overflow-y: auto;
+  max-height: 820px;
+  position: relative;
+}
+
+/* Simulated Mobile Device Status Bar (only in mobile frame preview) */
+.device-statusbar {
+  display: none;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--space-sm) var(--space-lg);
+  background: var(--background);
+  font-size: var(--label-size);
+  font-weight: 600;
+  color: var(--on-surface);
+  border-bottom: 1px solid var(--outline-variant);
+}
+.wireframe-stage.is-mobile-stage .device-statusbar {
+  display: flex;
+}
+.device-notch {
+  width: 84px;
+  height: 18px;
+  border-radius: var(--rounded);
+  background: var(--on-surface);
+}
+
+@media (max-width: 640px) {
+  .wireframe-stage.is-mobile-stage { padding: var(--space-md) var(--space-sm); }
+  .wireframe-stage.is-mobile-stage .mobile-stage-grid { grid-template-columns: 1fr; }
+  .wireframe-stage.is-mobile-stage .platform-shell { width: 100%; border: 0; border-radius: 0; max-height: none; box-shadow: none; }
+}

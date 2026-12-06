@@ -1,0 +1,53 @@
+/* ROI & Performance Modeler Grid */
+.roi-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr);
+  gap: var(--space-lg);
+  align-items: stretch;
+}
+.roi-controls-stack {
+  display: grid;
+  gap: var(--space-lg);
+}
+.slider-pair {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 110px;
+  gap: var(--space-md);
+  align-items: center;
+}
+.range-slider {
+  width: 100%;
+  accent-color: var(--primary);
+  cursor: pointer;
+  min-height: 32px;
+}
+.chart-wrap {
+  position: relative;
+  min-height: 300px;
+  width: 100%;
+  margin-top: var(--space-md);
+}
+
+@container platform (max-width: 780px) {
+  .roi-grid { grid-template-columns: 1fr; }
+}
+
+.roi-chart-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-sm);
+}
+.roi-chart-title {
+  margin: 0;
+  font-family: var(--font-headline);
+  font-size: 1.25rem;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+}
+.roi-chart-sub {
+  margin: var(--space-xs) 0 0;
+  font-size: var(--label-size);
+  color: var(--on-surface-variant);
+}
