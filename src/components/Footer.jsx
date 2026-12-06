@@ -88,8 +88,8 @@ export default function Footer({ onJumpToPillar, onOpenPolicy, onSocial }) {
               </div>
               <div>
                 <strong>Advisory Desk</strong>
-                Phone: +91 97176 83838<br />
-                Email: advisory@marquebrands.io
+                Phone: +91 7428864664<br />
+                Email: hello@marquebrands.in
               </div>
             </div>
           </div>
